@@ -112,7 +112,7 @@ export interface CredentialResult {
   /**
    * If the extension responds with a credential, the data will be contained here.
    */
-  credential: any;
+  credential: unknown;
 
 }
 
@@ -120,7 +120,7 @@ export interface CreateCredentialArgs {
   /**
    * credential attributes as per schema
    */
-  credData: any;
+  credData: unknown;
 
   /**
    * SAID of the schema
@@ -130,10 +130,10 @@ export interface CreateCredentialArgs {
 }
 
 export interface CreateCredentialResult {
-  acdc: Record<string, any>;
-  iss: Record<string, any>;
-  anc: Record<string, any>;
-  op: Record<string, any>;
+  acdc: Record<string, unknown>;
+  iss: Record<string, unknown>;
+  anc: Record<string, unknown>;
+  op: Record<string, unknown>;
 }
 
 export interface ConfigureVendorArgs {
