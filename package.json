@@ -1,10 +1,13 @@
 {
-  "name": "signify-polaris-web",
+  "name": "@trustalys/signify-polaris-web",
   "version": "1.0.3",
   "description": "companion package for signify browser extension",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist"
   ],
