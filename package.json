@@ -1,6 +1,6 @@
 {
   "name": "signify-polaris-web",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "companion package for signify browser extension",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
