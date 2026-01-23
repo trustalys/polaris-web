@@ -113,7 +113,6 @@ export interface CredentialResult {
    * If the extension responds with a credential, the data will be contained here.
    */
   credential: unknown;
-
 }
 
 export interface CreateCredentialArgs {
@@ -124,7 +123,7 @@ export interface CreateCredentialArgs {
 
   /**
    * SAID of the schema
-   *   
+   *
    */
   schemaSaid: string;
 }
@@ -154,8 +153,8 @@ type PendingRequest<T = unknown> = { resolve: (value: T) => void; reject: (reaso
 
 class Deferred<T = void> implements PromiseLike<T> {
   promise: Promise<T>;
-  resolve: (value: T) => void = () => { };
-  reject: (reason?: Error) => void = () => { };
+  resolve: (value: T) => void = () => {};
+  reject: (reason?: Error) => void = () => {};
 
   constructor() {
     this.promise = new Promise<T>((resolve, reject) => {
@@ -351,23 +350,23 @@ export class ExtensionClient {
   };
 
   /**
-    * Sends a /signify/credential/create/data-attestation message to the extension.
-    * 
-    * The extension decides whether or not it needs to prompt the user to approve the signing
-    * or automatically sign the request.
-    *
-    * Example of data attestation schema: https://github.com/provenant-dev/public-schema/blob/main/attestation/attestation.schema.json
-    * 
-    * @param payload  Information about data attestation credential.
-    * @returns {CreateCredentialResult}
-    */
+   * Sends a /signify/credential/create/data-attestation message to the extension.
+   *
+   * The extension decides whether or not it needs to prompt the user to approve the signing
+   * or automatically sign the request.
+   *
+   * Example of data attestation schema: https://github.com/provenant-dev/public-schema/blob/main/attestation/attestation.schema.json
+   *
+   * @param payload  Information about data attestation credential.
+   * @returns {CreateCredentialResult}
+   */
   createDataAttestationCredential = async (payload: CreateCredentialArgs): Promise<CreateCredentialResult> => {
     return this.sendMessage("/signify/credential/create/data-attestation", { payload });
   };
 
   /**
    * Sends a /signify/credential/get message to the extension.
-   * 
+   *
    * The extension decides whether or not it needs to prompt the user to approve the signing
    * or automatically sign the request.
    *
